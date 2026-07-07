@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>CSS Speed Quiz</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="game.css">
+</head>
+<body>
+
+<div class="glow g1"></div>
+<div class="glow g2"></div>
+
+<!-- START SCREEN -->
+<div class="screen active" id="screen-start">
+  <div class="badge">⚡ speed challenge</div>
+  <h1>CSS Speed<br><span>Quiz</span></h1>
+  <p class="tagline">A property flashes. Tap the box that matches it<br>before time runs out.</p>
+  <div class="best-score" id="bestScoreDisplay" style="display:none;">
+    best score: <b id="bestScoreVal">0</b>
+  </div>
+  <button class="btn-primary" id="startBtn">Start Round ▸</button>
+  <div class="rules">3 lives · 10 rounds · gets faster each round</div>
+</div>
+
+<!-- GAME SCREEN -->
+<div class="screen" id="screen-game">
+
+  <div class="hud">
+    <div class="hud-item lives" id="lives">❤️❤️❤️</div>
+    <div class="hud-item score">SCORE <b id="scoreVal">0</b></div>
+    <div class="hud-item streak" id="streakWrap" style="display:none;">🔥 <b id="streakVal">0</b></div>
+  </div>
+
+  <div class="timer-track"><div class="timer-fill" id="timerFill"></div></div>
+
+  <div class="round-label">round <span id="roundNum">1</span> / 10</div>
+
+  <div class="code-line">
+    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+    <span class="code-text" id="codeText">property: value;</span>
+  </div>
+
+  <div class="options-grid" id="optionsGrid"></div>
+
+</div>
+
+<!-- END SCREEN -->
+<div class="screen" id="screen-end">
+  <div class="grade" id="gradeVal">S</div>
+  <h1 class="end-title">Round Complete</h1>
+  <div class="stat-row">
+    <div class="stat"><span id="finalScore">0</span><label>score</label></div>
+    <div class="stat"><span id="finalStreak">0</span><label>best streak</label></div>
+    <div class="stat"><span id="finalCorrect">0</span><label>correct</label></div>
+  </div>
+  <div class="new-best" id="newBestTag" style="display:none;">✨ new best score</div>
+  <button class="btn-primary" id="replayBtn">Play Again ▸</button>
+  <div class="credit">made with 💚 by storymint.studio</div>
+</div>
+
+<script src="game.js"></script>
+</body>
+</html>
